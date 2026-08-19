@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kombinasi — Presentasi Interaktif</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="grain" aria-hidden="true"></div>
+
+<!--  INTRO SCREEN  -->
+<div id="intro" class="intro">
+  <div class="intro__bg" aria-hidden="true"></div>
+  <div class="intro__content">
+    <p class="intro__eyebrow reveal-el">MATEMATIKA WAJIB</p>
+    <h1 class="intro__title reveal-el">KOMBINASI</h1>
+    <p class="intro__subtitle reveal-el">Presentasi Interaktif</p>
+    <button id="startBtn" class="btn btn--primary reveal-el">
+      <span>MULAI PRESENTASI</span>
+    </button>
+  </div>
+</div>
+
+<!--  PROGRESS INDICATOR  -->
+<nav class="progress" id="progress" aria-label="Navigasi section">
+  <ul class="progress__list" id="progressList"></ul>
+</nav>
+
+<!--  PREV / NEXT + FULLSCREEN CONTROLS  -->
+<div class="controls" id="controls">
+  <button class="controls__btn" id="prevBtn" aria-label="Section sebelumnya">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M18 15L12 9L6 15" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </button>
+  <button class="controls__btn controls__btn--present" id="presentBtn" aria-label="Mode presentasi (F)">
+    <span>PRESENTASI</span>
+  </button>
+  <button class="controls__btn" id="nextBtn" aria-label="Section berikutnya">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M6 9L12 15L18 9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </button>
+</div>
+
+<!--  MAIN PRESENTATION  -->
+<main id="deck" class="deck">
+
+  <!--  01 — PEMBUKAAN  -->
+  <section class="slide" id="s-01" data-group="1" data-label="Pembukaan">
+    <div class="slide__inner slide--pembukaan">
+      <p class="eyebrow reveal-el">MATEMATIKA WAJIB</p>
+      <h2 class="display display--xl reveal-el">KOMBINASI</h2>
+      <p class="lede reveal-el">Memilih tanpa memperhatikan urutan.</p>
+
+      <div class="objects-row reveal-group" id="objectsRow">
+        <div class="obj-card reveal-el" data-obj="A"><span class="obj-dot"></span><span class="obj-label">A</span></div>
+        <div class="obj-card reveal-el" data-obj="B"><span class="obj-dot"></span><span class="obj-label">B</span></div>
+        <div class="obj-card reveal-el" data-obj="C"><span class="obj-dot"></span><span class="obj-label">C</span></div>
+      </div>
+
+      <div class="pairs-row reveal-group" id="pairsRow">
+        <div class="pair-chip reveal-el">A + B</div>
+        <div class="pair-chip reveal-el">A + C</div>
+        <div class="pair-chip reveal-el">B + C</div>
+      </div>
+
+      <div class="question-block reveal-group" id="openingQuestion">
+        <p class="question-big reveal-el">Berapa banyak pilihan berbeda yang bisa dibuat?</p>
+        <p class="question-sub reveal-el">Mari kita cari tahu.</p>
+      </div>
+    </div>
+  </section>
+
+  <!--  02 — KELOMPOK KAMI  -->
+  <section class="slide" id="s-02" data-group="2" data-label="Kelompok Kami">
+    <div class="slide__inner slide--tim">
+      <p class="eyebrow reveal-el">02</p>
+      <h2 class="display display--lg reveal-el">KELOMPOK KAMI</h2>
+      <p class="lede reveal-el">Orang-orang di balik presentasi ini.</p>
+
+      <div class="team-grid" id="teamGrid"></div>
+
+      <div class="team-stats reveal-group" id="teamStats">
+        <div class="team-stat reveal-el"><span class="team-stat__num" id="statMembers">0</span><span class="team-stat__label">ANGGOTA</span></div>
+        <div class="team-stat reveal-el"><span class="team-stat__num">1</span><span class="team-stat__label">MATERI</span></div>
+        <div class="team-stat reveal-el"><span class="team-stat__num">1</span><span class="team-stat__label">PRESENTASI</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!--  03A — ANALOGI  -->
+  <section class="slide" id="s-03a" data-group="3" data-label="Mengenal Kombinasi">
+    <div class="slide__inner slide--analogi">
+      <p class="eyebrow reveal-el">03 — Mengenal Kombinasi</p>
+      <p class="lede reveal-el" id="analogyIntro">Kita mulai dari sesuatu yang sederhana.</p>
+
+      <div class="analogy-prompt reveal-el">
+        <p>Kamu punya 5 game.</p>
+        <p class="analogy-prompt__strong">Pilih 2 game untuk dimainkan malam ini.</p>
+      </div>
+
+      <div class="game-grid" id="gameGrid"></div>
+      <p class="pick-counter" id="pickCounter">0 dari 2 pilihan</p>
+
+      <div class="analogy-result hidden" id="analogyResult">
+        <p class="analogy-result__label">PILIHANMU</p>
+        <p class="analogy-result__pair" id="resultPair"></p>
+        <p class="analogy-result__swap" id="resultSwap"></p>
+
+        <div class="order-question" id="orderQuestion">
+          <p class="order-question__text">Apakah ini pilihan yang berbeda?</p>
+          <div class="order-question__btns">
+            <button class="btn btn--outline" data-answer="ya">YA</button>
+            <button class="btn btn--outline" data-answer="tidak">TIDAK</button>
+          </div>
+        </div>
+
+        <div class="order-feedback hidden" id="orderFeedback"></div>
+      </div>
+    </div>
+  </section>
+
+  <!--  03B — DEFINISI  -->
+  <section class="slide" id="s-03b" data-group="3" data-label="Mengenal Kombinasi">
+    <div class="slide__inner slide--definisi">
+      <p class="eyebrow reveal-el">03 — Mengenal Kombinasi</p>
+      <p class="question-big reveal-el">Jadi, apa itu kombinasi?</p>
+      <p class="definition-text reveal-el">
+        Kombinasi adalah cara memilih beberapa objek
+        dari sejumlah objek yang tersedia
+        <span class="highlight" id="defHighlight">tanpa memperhatikan urutan</span>.
+      </p>
+
+      <div class="definition-formula reveal-el">
+        <span class="definition-formula__word">KOMBINASI</span>
+        <div class="definition-formula__eq">
+          <span>MEMILIH</span>
+          <span class="plus">+</span>
+          <span>URUTAN TIDAK DIPERHATIKAN</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!--  03C — RUMUS  -->
+  <section class="slide" id="s-03c" data-group="3" data-label="Mengenal Kombinasi">
+    <div class="slide__inner slide--rumus">
+      <p class="eyebrow reveal-el">03 — Rumus Kombinasi</p>
+      <h2 class="display display--md reveal-el">RUMUS KOMBINASI</h2>
+
+      <div class="formula-build reveal-el">
+        <span class="formula-token">
+          <span data-tip="Jumlah seluruh objek">ⁿ</span>C<span data-tip="Jumlah objek yang dipilih">ᵣ</span>
+        </span>
+        <span class="formula-eq-sign">=</span>
+        <span class="formula-frac">
+          <span class="frac-top">
+            <span class="formula-var" data-tip="Jumlah seluruh objek">n</span><span class="formula-fact" data-tip="Faktorial">!</span>
+          </span>
+          <span class="frac-line"></span>
+          <span class="frac-bottom">
+            <span class="formula-var" data-tip="Jumlah objek yang dipilih">r</span><span class="formula-fact" data-tip="Faktorial">!</span>(<span class="formula-var">n</span>−<span class="formula-var">r</span>)<span class="formula-fact" data-tip="Faktorial">!</span>
+          </span>
+        </span>
+      </div>
+      <p class="formula-hint">Arahkan kursor / sentuh bagian rumus untuk melihat artinya.</p>
+
+      <div class="formula-tooltip" id="formulaTooltip"></div>
+
+      <div class="formula-example">
+        <button class="btn btn--outline" id="runExampleBtn">Jalankan Contoh: <span class="mono">⁵C₂</span></button>
+        <div class="formula-node-grid" id="formulaNodeGrid" aria-hidden="true"></div>
+        <div class="formula-example__stage" id="formulaStage"></div>
+      </div>
+    </div>
+  </section>
+
+  <!--  04 — KOMBINASI VS PERMUTASI  -->
+  <section class="slide" id="s-04" data-group="4" data-label="Kombinasi vs Permutasi">
+    <div class="slide__inner slide--vs">
+      <p class="eyebrow reveal-el">04</p>
+      <h2 class="display display--lg reveal-el">KOMBINASI VS PERMUTASI</h2>
+
+      <div class="vs-columns">
+        <div class="vs-col vs-col--k">
+          <p class="vs-col__title">KOMBINASI</p>
+          <div class="vs-col__pair vs-col__pair--merge">
+            <span>A B</span><span class="vs-col__equals">=</span><span>B A</span>
+          </div>
+          <p class="vs-col__result">SAMA</p>
+          <p class="vs-col__note">Urutan tidak diperhatikan.</p>
+        </div>
+        <div class="vs-col vs-col--p">
+          <p class="vs-col__title">PERMUTASI</p>
+          <div class="vs-col__pair vs-col__pair--split">
+            <span>A B</span><span>B A</span>
+          </div>
+          <p class="vs-col__result">BERBEDA</p>
+          <p class="vs-col__note">Urutan diperhatikan.</p>
+        </div>
+      </div>
+
+      <table class="compare-table">
+        <thead>
+          <tr><th></th><th>Kombinasi</th><th>Permutasi</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Tujuan</td><td>Memilih</td><td>Menyusun</td></tr>
+          <tr><td>Urutan</td><td>Tidak diperhatikan</td><td>Diperhatikan</td></tr>
+          <tr><td>AB dan BA</td><td>Sama</td><td>Berbeda</td></tr>
+          <tr><td>Rumus</td><td>ⁿCᵣ</td><td>ⁿPᵣ</td></tr>
+        </tbody>
+      </table>
+
+      <div class="mini-interaction" id="miniInteraction">
+        <p class="mini-interaction__prompt">Coba tentukan konsep yang tepat.</p>
+        <p class="mini-interaction__case">Memilih 3 anggota untuk tim robotik.</p>
+        <div class="mini-interaction__btns">
+          <button class="btn btn--outline" data-mini="kombinasi">KOMBINASI</button>
+          <button class="btn btn--outline" data-mini="permutasi">PERMUTASI</button>
+        </div>
+        <div class="mini-interaction__feedback hidden" id="miniFeedback"></div>
+      </div>
+    </div>
+  </section>
+
+  <!--  05 — KOMBINASI DALAM INFORMATIKA  -->
+  <section class="slide" id="s-05" data-group="5" data-label="Kombinasi dalam Informatika">
+    <div class="slide__inner slide--soal">
+      <p class="eyebrow reveal-el">05</p>
+      <h2 class="display display--lg reveal-el">KOMBINASI DALAM INFORMATIKA</h2>
+      <p class="lede reveal-el">Ternyata konsep kombinasi bisa ditemukan dalam dunia teknologi.</p>
+
+      <div class="soal-progress reveal-el">
+        <span class="soal-progress__text" id="soalProgressText">SOAL 1 DARI 3</span>
+        <div class="soal-progress__dots" id="soalProgressDots"></div>
+      </div>
+
+      <div id="soalViewer" class="soal-viewer"></div>
+    </div>
+  </section>
+
+  <!--  06 — LATIHAN  -->
+  <section class="slide" id="s-06" data-group="6" data-label="Latihan">
+    <div class="slide__inner slide--quiz">
+      <p class="eyebrow reveal-el">06</p>
+      <h2 class="display display--lg reveal-el">LATIHAN SOAL</h2>
+      <p class="lede reveal-el">Sekarang giliran kamu.</p>
+
+      <div id="quizArea" class="quiz-area"></div>
+    </div>
+  </section>
+
+  <!--  07 — KESIMPULAN  -->
+  <section class="slide" id="s-07" data-group="7" data-label="Kesimpulan">
+    <div class="slide__inner slide--kesimpulan">
+      <p class="eyebrow reveal-el">07</p>
+      <h2 class="display display--lg reveal-el">KESIMPULAN</h2>
+
+      <div class="recap-grid reveal-group">
+        <div class="recap-card reveal-el">
+          <p class="recap-card__title">KOMBINASI</p>
+          <p class="recap-card__text">Memilih beberapa objek tanpa memperhatikan urutan.</p>
+        </div>
+        <div class="recap-card reveal-el">
+          <p class="recap-card__title">RUMUS</p>
+          <p class="recap-card__text mono">ⁿCᵣ = n! / r!(n−r)!</p>
+        </div>
+        <div class="recap-card reveal-el">
+          <p class="recap-card__title">INGAT</p>
+          <p class="recap-card__text">Kombinasi → memilih<br>Permutasi → menyusun</p>
+        </div>
+      </div>
+
+      <div class="recap-final reveal-el" id="recapFinal">
+        <p>MEMILIH<br><span>BUKAN MENYUSUN</span></p>
+        <p class="recap-final__accent">ITULAH KOMBINASI.</p>
+      </div>
+    </div>
+  </section>
+
+  <!--  08 — PENUTUP  -->
+  <section class="slide" id="s-08" data-group="8" data-label="Penutup">
+    <div class="slide__inner slide--penutup">
+      <h2 class="display display--lg reveal-el">TERIMA KASIH</h2>
+      <p class="lede reveal-el">Ada pertanyaan?</p>
+      <div class="penutup-footer reveal-el">
+        <p>MATEMATIKA WAJIB</p>
+        <p>KOMBINASI</p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<script src="script.js"></script>
+</body>
+</html>
