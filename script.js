@@ -8,6 +8,7 @@ const teamMembers = [
   { name: "Firmansyah Alvin Maulana", role: "Pemateri", image: "assets/member-02.jpg" },
   { name: "Raihan Nur Arifin", role: "Pemateri", image: "assets/member-03.jpg" },
   { name: "Yazdan Athabarani Hesahana", role: "Pemateri", image: "assets/member-04.jpg" },
+   { name: "Nur Muhammad Yahu", role: "Pemateri", image: "assets/member-05.jpg" },
 ];
 
 
